@@ -52,8 +52,8 @@ const SingleTable: React.FC<{ tableTitle: string, data: TotalsType }> = ({ table
 						<AccordionHeader onClick={handleOpenAccordion} className="flex flex-col lg:flex-row py-1 lg:py-4 text-center lg:text-start">
 
 							<div className="flex flex-col lg:flex-row w-full justify-between lg:justify-around items-center gap-2 lg:gap-0">
-								<Text variant="label" className="text-blue-gray-700 font-semibold text-sm lg:text-base">{tableTitle}:</Text>
-								<Text variant="h5">{total}</Text>
+								<Text variant="label" className="text-blue-gray-700 font-semibold text-xs lg:text-base">{tableTitle}:</Text>
+								<Text className="text-base lg:text-lg" variant="h5">{total}</Text>
 							</div>
 						</AccordionHeader>
 						<AccordionBody>

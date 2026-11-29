@@ -41,7 +41,8 @@ export default function RemainingIncome({ remaining, totals, added, income }: Re
 		if (!Array.isArray(added) || added.length == 0) return '';
 		const cash = added[added.length - 1].cash > 0 ? `${cashAmountFormat.formatValue(added[added.length - 1].cash)} - Cash` : '';
 		const card = added[added.length - 1].card > 0 ? `${cashAmountFormat.formatValue(added[added.length - 1].card)} - Card` : '';
-		return `${cash}${card ? ', ' + card : ''} `;
+		if (cash && card) return `${cash}, ${card}`;
+		else return cash ? cash : card;
 	}, [added, cashAmountFormat]);
 
 	const totalIncome = useMemo(() => {

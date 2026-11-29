@@ -135,7 +135,7 @@ export default function SimpleTable({ expenses }: SimpleTablePropsI) {
 
 	return (<>
 		<Card className="mb-1 w-full overflow-x-hidden overflow-y-auto shadow-sm lg:shadow-md shadow-blue-100 border border-blue-gray-100 ">
-			<CardBody>
+			<CardBody className="p-4 lg:p-6">
 				<div className="w-full flex justify-between items-center mb-3">
 					<Text variant="h3">{`Current expenses`}</Text>
 					<Button aria-label={`Add expense`} aria-haspopup={true} variant="outlined"
@@ -165,112 +165,115 @@ export default function SimpleTable({ expenses }: SimpleTablePropsI) {
 						/>
 					</div>
 				</div>
-				<table className="lg:hidden w-full min-w-max table-auto text-center">
-					<thead className="bg-gradient-to-tr from-white to-blue-50 shadow-md ">
-						<tr>
-							{MOBILE_TABLE_HEAD.map((title) => (
-								<th aria-label={title ? title : `Edit`}
-									key={title}
-									className="p-2 first:rounded-tl-md first:rounded-bl-md last:rounded-tr-md last:rounded-br-md">
-									<div className="flex items-center justify-between">
-										<Text variant="small" className={`p-1 ${title ? '' : 'sr-only'}`}>{title || 'Edit'}</Text>
-										{title &&
-											<IconButton className="rounded-full" aria-label={`Sort ${title}`} variant="text" size="sm" color="blue" onClick={() => onSortChange((title.toLowerCase()) as FieldsType)}>
-												<FontAwesomeIcon size="xs" icon={sortFields[title.toLowerCase()] === 'idle' ? faSort : sortFields[title.toLowerCase()] === 'asc' ? faSortUp : faSortDown} />
-											</IconButton>}
-									</div>
+				<div className="w-full">
+					<table className="lg:hidden w-full table-auto">
+						<thead className="bg-gradient-to-tr from-white to-blue-50 shadow-md ">
+							<tr>
+								{MOBILE_TABLE_HEAD.map((title) => (
+									<th aria-label={title ? title : `Edit`}
+										key={title}
+										className="p-1 first:rounded-tl-md first:rounded-bl-md last:rounded-tr-md last:rounded-br-md">
+										<div className="flex items-center gap-1">
+											<Text variant="small" className={`p-1 ${title ? '' : 'sr-only'}`}>{title || 'Edit'}</Text>
+											{title &&
+												<IconButton className="rounded-full w-4 h-4" aria-label={`Sort ${title}`} variant="text" size="sm" color="blue" onClick={() => onSortChange((title.toLowerCase()) as FieldsType)}>
+													<FontAwesomeIcon size="xs" icon={sortFields[title.toLowerCase()] === 'idle' ? faSort : sortFields[title.toLowerCase()] === 'asc' ? faSortUp : faSortDown} />
+												</IconButton>}
+										</div>
 
-								</th>
-							))}
-						</tr>
-					</thead>
-					<tbody>
-						{filteredList && filteredList.length > 0 && filteredList.map((expense, index) => (
-							<tr key={index} className="even:bg-blue-50/50 hover:bg-blue-100/80">
-								<td className="p-2 text-center max-w-24  group-last:rounded-bl-md border-b border-blue-50">
-									<Text variant="small" className="block text-ellipsis overflow-hidden whitespace-nowrap w-full">{expense.description}</Text>
-								</td>
-								<td className="p-2 border-b border-blue-50">
-									<Text variant="small">{formatValue(expense.amount)}</Text>
-								</td>
-								<td className="p-2 border-b border-blue-50">
-									<div className="w-full flex flex-col items-center justify-start gap-2">
-										<Text variant="small">{typeFilter(expense.type)}</Text>
-										{expense.isPending && (
-											<span className={`${classes.activeStroke} text-[10px] text-indigo-700 font-normal`}>{`Pending`}</span>
-										)}
-									</div>
-								</td>
-								<td className=" group-last:rounded-br-md border-b border-blue-50">
-									<div className="grid-cols-2 ">
-										<IconButton aria-haspopup={true} aria-label={`Open edit expense dialog`} variant="text" color="blue" size="sm"
-											className="rounded-full mr-1 w-5 h-5" onClick={() => editRow(expense)}>
-											<FontAwesomeIcon icon={faPencil} />
-										</IconButton>
-										<IconButton aria-haspopup={true} aria-label={`Open delete expense dialog`} variant="text" size="sm" color="blue"
-											className="rounded-full w-5 h-5" onClick={() => deleteExpense(index)}>
-											<FontAwesomeIcon icon={faTrash} />
-										</IconButton>
-									</div>
-								</td>
+									</th>
+								))}
 							</tr>
-						))}
-					</tbody>
-				</table>
-				<table className="hidden lg:table w-full min-w-max table-auto text-center">
-					<thead className="bg-gradient-to-tr from-white to-blue-50 shadow-md ">
-						<tr>
-							{TABLE_HEAD.map((title) => (
-								<th aria-label={title ? title : `Edit`}
-									key={title}
-									className="p-4 first:rounded-tl-md first:rounded-bl-md last:rounded-tr-md last:rounded-br-md">
-									<div className="flex items-center justify-between">
-										<Text variant="label" className={title ? '' : 'sr-only'}>{title || 'Edit'}</Text>
-										{title &&
-											<IconButton className="rounded-full" aria-label={`Sort ${title}`} variant="text" size="sm" color="blue" onClick={() => onSortChange((title.toLowerCase()) as FieldsType)}>
-												<FontAwesomeIcon icon={sortFields[title.toLowerCase()] === 'idle' ? faSort : sortFields[title.toLowerCase()] === 'asc' ? faSortUp : faSortDown} />
-											</IconButton>}
-									</div>
-								</th>
+						</thead>
+						<tbody>
+							{filteredList && filteredList.length > 0 && filteredList.map((expense, index) => (
+								<tr key={index} className="even:bg-blue-50/50 hover:bg-blue-100/80">
+									<td className="p-2 text-center max-w-24  group-last:rounded-bl-md border-b border-blue-50">
+										<Text variant="small" className="block text-ellipsis overflow-hidden whitespace-nowrap w-full">{expense.description}</Text>
+									</td>
+									<td className="p-2 border-b border-blue-50">
+										<Text variant="small">{formatValue(expense.amount)}</Text>
+									</td>
+									<td className="p-2 border-b border-blue-50">
+										<div className="w-full flex flex-col items-center justify-start gap-2">
+											<Text variant="small">{typeFilter(expense.type)}</Text>
+											{expense.isPending && (
+												<span className={`${classes.activeStroke} text-[10px] text-indigo-700 font-normal`}>{`Pending`}</span>
+											)}
+										</div>
+									</td>
+									<td className=" group-last:rounded-br-md border-b border-blue-50">
+										<div className="grid-cols-2 ">
+											<IconButton aria-haspopup={true} aria-label={`Open edit expense dialog`} variant="text" color="blue" size="sm"
+												className="rounded-full mr-1 w-5 h-5" onClick={() => editRow(expense)}>
+												<FontAwesomeIcon icon={faPencil} />
+											</IconButton>
+											<IconButton aria-haspopup={true} aria-label={`Open delete expense dialog`} variant="text" size="sm" color="blue"
+												className="rounded-full w-5 h-5" onClick={() => deleteExpense(index)}>
+												<FontAwesomeIcon icon={faTrash} />
+											</IconButton>
+										</div>
+									</td>
+								</tr>
 							))}
-						</tr>
-					</thead>
-					<tbody>
-						{filteredList && filteredList.length > 0 && filteredList.map((expense, index) => (
-							<tr key={index} className="even:bg-blue-50/50 hover:bg-blue-100/80 group">
-								<td className=" max-w-72 group-last:rounded-bl-md border-b border-blue-50">
-									<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{expense.description}</Text>
-								</td>
-								<td className=" border-b border-blue-50">
-									<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{formatValue(expense.amount)} </Text>
-								</td>
-								<td className=" border-b border-blue-50">
-									<div className="w-full flex items-center justify-center gap-2">
-										<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{typeFilter(expense.type)}</Text>
-										{expense.isPending && (<PaymentBadge />)}
-									</div>
-								</td>
-								<td className=" border-b border-blue-50" >
-									<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{dateFilter(expense.date)}</Text>
-								</td>
-								<td className="p-4 group-last:rounded-br-md border-b border-blue-50">
-									<div className="grid-cols-2 ">
-										<IconButton aria-label={`Open edit expense dialog`}
-											variant="text" color="blue" size="sm"
-											className="rounded-full mr-1 hover:-translate-y-1" onClick={() => editRow(expense)}>
-											<FontAwesomeIcon icon={faPencil} size="lg" />
-										</IconButton>
-										<IconButton aria-label={`Open delete expense dialog`}
-											variant="text" size="sm" color="blue"
-											className="rounded-full hover:-translate-y-1" onClick={() => deleteExpense(index)}>
-											<FontAwesomeIcon icon={faTrash} size="lg" />
-										</IconButton>
-									</div>
-								</td>
+						</tbody>
+					</table>
+					<table className="hidden lg:table w-full min-w-max table-auto text-center">
+						<thead className="bg-gradient-to-tr from-white to-blue-50 shadow-md ">
+							<tr>
+								{TABLE_HEAD.map((title) => (
+									<th aria-label={title ? title : `Edit`}
+										key={title}
+										className="p-4 first:rounded-tl-md first:rounded-bl-md last:rounded-tr-md last:rounded-br-md">
+										<div className="flex items-center justify-between">
+											<Text variant="label" className={title ? '' : 'sr-only'}>{title || 'Edit'}</Text>
+											{title &&
+												<IconButton className="rounded-full" aria-label={`Sort ${title}`} variant="text" size="sm" color="blue" onClick={() => onSortChange((title.toLowerCase()) as FieldsType)}>
+													<FontAwesomeIcon icon={sortFields[title.toLowerCase()] === 'idle' ? faSort : sortFields[title.toLowerCase()] === 'asc' ? faSortUp : faSortDown} />
+												</IconButton>}
+										</div>
+									</th>
+								))}
 							</tr>
-						))}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{filteredList && filteredList.length > 0 && filteredList.map((expense, index) => (
+								<tr key={index} className="even:bg-blue-50/50 hover:bg-blue-100/80 group">
+									<td className=" max-w-72 group-last:rounded-bl-md border-b border-blue-50">
+										<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{expense.description}</Text>
+									</td>
+									<td className=" border-b border-blue-50">
+										<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{formatValue(expense.amount)} </Text>
+									</td>
+									<td className=" border-b border-blue-50">
+										<div className="w-full flex items-center justify-center gap-2">
+											<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{typeFilter(expense.type)}</Text>
+											{expense.isPending && (<PaymentBadge />)}
+										</div>
+									</td>
+									<td className=" border-b border-blue-50" >
+										<Text variant="label" className="lg:text-[15px] group-hover:font-semibold">{dateFilter(expense.date)}</Text>
+									</td>
+									<td className="p-4 group-last:rounded-br-md border-b border-blue-50">
+										<div className="grid-cols-2 ">
+											<IconButton aria-label={`Open edit expense dialog`}
+												variant="text" color="blue" size="sm"
+												className="rounded-full mr-1 hover:-translate-y-1" onClick={() => editRow(expense)}>
+												<FontAwesomeIcon icon={faPencil} size="lg" />
+											</IconButton>
+											<IconButton aria-label={`Open delete expense dialog`}
+												variant="text" size="sm" color="blue"
+												className="rounded-full hover:-translate-y-1" onClick={() => deleteExpense(index)}>
+												<FontAwesomeIcon icon={faTrash} size="lg" />
+											</IconButton>
+										</div>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+
 			</CardBody>
 		</Card>
 		{isDeleting && <DeleteExpenseDialog expense={expensesList[indexBeingEdited]} date={expensesList[indexBeingEdited].date} onCancel={cancelChanges} />}
